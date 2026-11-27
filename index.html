@@ -239,7 +239,11 @@
           </div>
         </div>
 
-        <!-- Right: Molecule of the Week (editorial block) -->
+        <!-- Right: Molecule of the Week (editorial block)
+             The values below are the no-script fallback only. renderMotwText()
+             overwrites all of them from the MOTW record, which the weekly
+             rotation in motw/queue.json drives. Do not hand-edit these to
+             change the featured molecule — edit motw/queue.json. -->
         <!-- The figure keeps its natural height and sets the row height; the left
              column stretches to match it, which is what mt-auto measures against. -->
         <div class="lg:col-span-5">
@@ -247,24 +251,24 @@
 
             <figcaption class="flex items-center justify-between gap-3 border-b border-acs-line px-5 py-3">
               <span class="text-[11px] font-semibold tracking-[0.24em] uppercase text-acs-navy">Molecule of the Week</span>
-              <span id="motw-tag" class="bg-acs-gold px-2 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-acs-navy">Non-Kekulé Polynuclear Aromatic Hydrocarbon</span>
+              <span id="motw-tag" class="bg-acs-gold px-2 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-acs-navy">Alkylpyrazine Flavor Compound</span>
             </figcaption>
 
             <canvas id="molecule-canvas" class="w-full h-[300px] sm:h-[360px] bg-white"></canvas>
 
             <div class="border-t border-acs-line px-5 py-5">
               <h2 id="motw-name" class="font-display font-semibold text-2xl leading-tight text-acs-navy">
-                [3]Triangulene
+                2,5-Dimethylpyrazine
               </h2>
               <p class="mt-1.5 text-[13px] text-acs-slate">
-                <span id="motw-formula">C<sub>22</sub>H<sub>12</sub></span>
+                <span id="motw-formula">C<sub>6</sub>H<sub>8</sub>N<sub>2</sub></span>
                 <span class="mx-2 text-acs-rule">|</span>
-                PubChem CID <span id="motw-cid">102065214</span>
+                PubChem CID <span id="motw-cid">31252</span>
               </p>
               <p id="motw-desc" class="mt-3 text-sm leading-relaxed text-acs-ink/80">
-                [3]Triangulene is a highly reactive, triangle-shaped graphene fragment (nanographene) featuring two unpaired electrons. Due to its diradical nature, it is extremely difficult to synthesize and study, holding significant potential for future carbon-based spintronics and quantum computing.
+                2,5-Dimethylpyrazine is an alkylpyrazine that carries the toasted aroma of tea, bread, seafood, and cheese, and is manufactured as a food flavoring and odorant. It forms through the Maillard reaction between amines and reducing sugars during roasting and baking, and is a prominent odor component of roasted pecans.
               </p>
-              <a id="motw-link" href="https://pubchem.ncbi.nlm.nih.gov/compound/102065214" target="_blank" rel="noopener"
+              <a id="motw-link" href="https://pubchem.ncbi.nlm.nih.gov/compound/31252" target="_blank" rel="noopener"
                  class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-acs-navy border-b border-acs-gold pb-0.5 hover:text-acs-ink transition-colors">
                 3D structure from PubChem (NIH)
                 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
@@ -1294,116 +1298,169 @@
        Molecule of the Week (acs.org/molecule-of-the-week.html).
        ============================================================ */
 
- /* >>> Change this once a week to match the ACS Molecule of the Week <<<
-       `url` is optional: set it when PubChem's named compound page reads better
-       than the bare /compound/<cid> URL. Omit it and the CID link is used.
+    /* ============================================================
+       MOLECULE OF THE WEEK  ·  rotation
+       The featured molecule is NOT edited here week to week. It comes from
+       motw/queue.json, which the page reads on load: weeks are counted from
+       that file's `anchor` date, each week takes the next entry in `queue`,
+       and any week listed in `overrides` shows that molecule instead without
+       consuming a queue slot. Structures are served from motw/sdf/<cid>.sdf,
+       pre-fetched from PubChem so no live API call is ever on the critical path.
 
-       `sdf` holds the 3D record the viewer draws. It ships with the page because
-       PubChem's REST endpoint answers `503 PUGREST.ServerBusy` often enough that
-       a page fetching it live shows the fallback ring instead of the molecule.
-       To refresh it for a new molecule, save the V2000 record from either of:
-         https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<cid>/SDF?record_type=3d
-         https://cactus.nci.nih.gov/chemical/structure/<smiles>/file?format=sdf&get3d=true
-       and paste it in below. Drop the field and the viewer falls back to
-       fetching PubChem by CID, which works whenever their API is not busy. */
+       The object below is the built-in fallback: it draws on the first frame
+       and is what you see if the queue cannot be read (opened straight off
+       disk over file://, for instance, where fetch is blocked). It holds
+       whichever molecule was current when the page was last committed, so it
+       is allowed to fall behind the queue — the queue is the source of truth.
+       ============================================================ */
     const MOTW = {
-      name: '[3]Triangulene',
-      formula: 'C22H12',
-      // PubChem files triangulene as CID 102065214, whose record is the
-      // closed-shell C22H14 form — the C22H12 diradical above is the molecule
-      // being featured, and PubChem has no record of its own for it. The CID is
-      // kept because it is the right skeleton to draw and link; do not "correct"
-      // the formula to C22H14 to match the linked page.
-      cid: 102065214,
-      url: 'https://pubchem.ncbi.nlm.nih.gov/compound/102065214',
-      tag: 'Non-Kekulé Polynuclear Aromatic Hydrocarbon',
-      desc: '[3]Triangulene is a highly reactive, triangle-shaped graphene fragment (nanographene) featuring two unpaired electrons. Due to its diradical nature, it is extremely difficult to synthesize and study, holding significant potential for future carbon-based spintronics and quantum computing.',
-      sdf: `102065214
-  -OEChem-11092621383D
+      name: '2,5-Dimethylpyrazine',
+      formula: 'C6H8N2',
+      cid: 31252,
+      tag: 'Alkylpyrazine Flavor Compound',
+      desc: '2,5-Dimethylpyrazine is an alkylpyrazine that carries the toasted aroma of tea, bread, seafood, and cheese, and is manufactured as a food flavoring and odorant. It forms through the Maillard reaction between amines and reducing sugars during roasting and baking, and is a prominent odor component of roasted pecans.',
+      sdf: `31252
+  -OEChem-11272616413D
 
- 36 41  0     0  0  0  0  0  0999 V2000
-    0.0131    0.0000    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.4612   -0.0005   -0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7201   -1.2266    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7192    1.2271    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -2.1760   -1.2138   -0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -2.1768    1.2123    0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0464   -2.4667   -0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0446    2.4667    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.4621   -2.5431   -0.0006 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.4639    2.5421    0.0008 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1346   -1.2200    0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1338    1.2214    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.8201    0.0010    0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -3.5793   -1.2044   -0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -3.5801    1.2019    0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7733   -3.6670    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7707    3.6674   -0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.8397   -2.4336    0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.8380    2.4356   -0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -4.2776   -0.0015    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1630   -3.6497    0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1604    3.6512   -0.0004 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7762   -3.1001   -0.8925 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7767   -3.1008    0.8908 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7782    3.0987    0.8930 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7790    3.0998   -0.8904 H   0  0  0  0  0  0  0  0  0  0  0  0
-    3.9103    0.0014    0.0002 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -4.1327   -2.1403   -0.0005 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -4.1341    2.1374    0.0005 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.2534   -4.6219   -0.0002 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.2502    4.6220   -0.0003 H   0  0  0  0  0  0  0  0  0  0  0  0
-    3.9279   -2.4421    0.0005 H   0  0  0  0  0  0  0  0  0  0  0  0
-    3.9262    2.4448   -0.0004 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -5.3635   -0.0018    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
-    2.7194   -4.5822    0.0002 H   0  0  0  0  0  0  0  0  0  0  0  0
-    2.7162    4.5841   -0.0006 H   0  0  0  0  0  0  0  0  0  0  0  0
-  1  2  1  0  0  0  0
+ 16 16  0     0  0  0  0  0  0999 V2000
+    0.7377    1.1927   -0.0001 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7376   -1.1926    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3348   -0.0158   -0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3347    0.0158   -0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6100   -1.1873   -0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6101    1.1873   -0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8231   -0.0476    0.0005 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.8232    0.0476    0.0004 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0826   -2.1625   -0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0827    2.1626    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.2381    0.9656    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.1929   -0.5634    0.8924 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.1937   -0.5645   -0.8904 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.1929    0.5629    0.8925 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.1936    0.5648   -0.8902 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.2381   -0.9657   -0.0005 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  3  2  0  0  0  0
-  1  4  1  0  0  0  0
+  1  6  1  0  0  0  0
+  2  4  1  0  0  0  0
   2  5  2  0  0  0  0
-  2  6  1  0  0  0  0
+  3  5  1  0  0  0  0
   3  7  1  0  0  0  0
-  3 11  1  0  0  0  0
+  4  6  2  0  0  0  0
   4  8  1  0  0  0  0
-  4 12  2  0  0  0  0
   5  9  1  0  0  0  0
-  5 14  1  0  0  0  0
   6 10  1  0  0  0  0
-  6 15  2  0  0  0  0
-  7  9  1  0  0  0  0
-  7 16  2  0  0  0  0
-  8 10  1  0  0  0  0
-  8 17  2  0  0  0  0
-  9 23  1  0  0  0  0
-  9 24  1  0  0  0  0
- 10 25  1  0  0  0  0
- 10 26  1  0  0  0  0
- 11 13  2  0  0  0  0
- 11 18  1  0  0  0  0
- 12 13  1  0  0  0  0
- 12 19  1  0  0  0  0
- 13 27  1  0  0  0  0
- 14 20  2  0  0  0  0
- 14 28  1  0  0  0  0
- 15 20  1  0  0  0  0
- 15 29  1  0  0  0  0
- 16 21  1  0  0  0  0
- 16 30  1  0  0  0  0
- 17 22  1  0  0  0  0
- 17 31  1  0  0  0  0
- 18 21  2  0  0  0  0
- 18 32  1  0  0  0  0
- 19 22  2  0  0  0  0
- 19 33  1  0  0  0  0
- 20 34  1  0  0  0  0
- 21 35  1  0  0  0  0
- 22 36  1  0  0  0  0
+  7 11  1  0  0  0  0
+  7 12  1  0  0  0  0
+  7 13  1  0  0  0  0
+  8 14  1  0  0  0  0
+  8 15  1  0  0  0  0
+  8 16  1  0  0  0  0
 M  END
-$$$$`,
+> <PUBCHEM_COMPOUND_CID>
+31252
+
+> <PUBCHEM_CONFORMER_RMSD>
+0.4
+
+> <PUBCHEM_CONFORMER_DIVERSEORDER>
+1
+
+> <PUBCHEM_MMFF94_PARTIAL_CHARGES>
+10
+1 -0.62
+10 0.15
+2 -0.62
+3 0.17
+4 0.17
+5 0.16
+6 0.16
+7 0.14
+8 0.14
+9 0.15
+
+> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>
+0
+
+> <PUBCHEM_PHARMACOPHORE_FEATURES>
+3
+1 1 acceptor
+1 2 acceptor
+6 1 2 3 4 5 6 rings
+
+> <PUBCHEM_HEAVY_ATOM_COUNT>
+8
+
+> <PUBCHEM_ATOM_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ISOTOPIC_ATOM_COUNT>
+0
+
+> <PUBCHEM_COMPONENT_COUNT>
+1
+
+> <PUBCHEM_CACTVS_TAUTO_COUNT>
+1
+
+> <PUBCHEM_CONFORMER_ID>
+00007A1400000001
+
+> <PUBCHEM_MMFF94_ENERGY>
+18.249
+
+> <PUBCHEM_FEATURE_SELFOVERLAP>
+15.227
+
+> <PUBCHEM_SHAPE_FINGERPRINT>
+16714656 1 18410576180074905286
+21040471 1 18410856594010103427
+23235685 24 18411415107251790944
+23402655 69 18195226838520446037
+23552423 10 18116151267223923558
+29004967 10 18333739000353673361
+5084963 1 18343582936409975273
+
+> <PUBCHEM_SHAPE_MULTIPOLES>
+154.67
+3.4
+1.26
+0.6
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+
+> <PUBCHEM_SHAPE_SELFOVERLAP>
+314.208
+
+> <PUBCHEM_SHAPE_VOLUME>
+90.1
+
+> <PUBCHEM_COORDINATE_TYPE>
+2
+5
+10
+
+$$$$
+`,
     };
 
-    (function renderMotwText() {
+    function renderMotwText() {
       const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
       set('motw-name', MOTW.name);
       set('motw-tag', MOTW.tag);
@@ -1411,9 +1468,53 @@ $$$$`,
       set('motw-cid', MOTW.cid);
       const formulaEl = document.getElementById('motw-formula');
       // Subscript every digit run: C14H6N2O8 -> C₁₄H₆N₂O₈
-      if (formulaEl) formulaEl.innerHTML = MOTW.formula.replace(/(\d+)/g, '<sub>$1</sub>');
+      if (formulaEl) formulaEl.innerHTML = MOTW.formula.replace(/(d+)/g, '<sub>$1</sub>');
       const linkEl = document.getElementById('motw-link');
       if (linkEl) linkEl.href = MOTW.url || 'https://pubchem.ncbi.nlm.nih.gov/compound/' + MOTW.cid;
+    }
+    renderMotwText();
+
+    // Set by initMolecule once the three.js scene exists, so the queue can
+    // redraw the canvas if it resolves a different molecule than the fallback.
+    let motwDraw = null;
+
+    /* Which molecule does this week get? Weeks run Monday to Monday from the
+       queue's anchor date. A manually set week (an `overrides` entry) does not
+       advance the queue pointer, so the queue picks up where it left off. */
+    function motwPickFor(queueFile, now) {
+      const [y, m, d] = queueFile.anchor.split('-').map(Number);
+      const anchor = Date.UTC(y, m - 1, d);
+      const week = Math.floor((now - anchor) / 6048e5);   // 7 * 24 * 3600 * 1000
+      if (week < 0) return null;
+      const mondayOf = (w) => new Date(anchor + w * 6048e5).toISOString().slice(0, 10);
+      let qi = 0;
+      for (let w = 0; w < week; w++) if (!queueFile.overrides[mondayOf(w)]) qi++;
+      return queueFile.overrides[mondayOf(week)] || queueFile.queue[qi % queueFile.queue.length] || null;
+    }
+
+    (async function resolveMotwFromQueue() {
+      let pick;
+      try {
+        const res = await fetch('motw/queue.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('queue ' + res.status);
+        pick = motwPickFor(await res.json(), Date.now());
+      } catch (e) {
+        return;                      // keep the built-in record; nothing to do
+      }
+      if (!pick || pick.cid === MOTW.cid) return;
+
+      // Only commit to the new molecule once its structure is in hand, so a
+      // missing .sdf leaves the card and the canvas agreeing with each other.
+      let sdfText = null;
+      try {
+        const res = await fetch('motw/sdf/' + pick.cid + '.sdf', { cache: 'no-cache' });
+        if (res.ok) sdfText = await res.text();
+      } catch (e) { /* fall through */ }
+      if (!sdfText) return;
+
+      Object.assign(MOTW, { url: undefined }, pick, { sdf: sdfText });
+      renderMotwText();
+      if (motwDraw) motwDraw(sdfText);
     })();
 
     (function initMolecule() {
@@ -1440,6 +1541,7 @@ $$$$`,
 
       // Saturated CPK-style palette tuned for contrast against the light surface.
       const ELEMENT = {
+        H:  { color: 0xcbd5e1, radius: 0.30 },
         C:  { color: 0x334155, radius: 0.62 },
         N:  { color: 0x1d4ed8, radius: 0.60 },
         O:  { color: 0xdc2626, radius: 0.58 },
@@ -1449,6 +1551,19 @@ $$$$`,
         Cl: { color: 0x15803d, radius: 0.78 },
         Br: { color: 0x92400e, radius: 0.85 },
         Xe: { color: 0x0e7490, radius: 1.05 },
+        I:  { color: 0x7e22ce, radius: 0.95 },
+        B:  { color: 0xdb2777, radius: 0.72 },
+        Si: { color: 0xb08d57, radius: 0.95 },
+        Se: { color: 0xb45309, radius: 0.85 },
+        Sb: { color: 0x9a3412, radius: 1.00 },
+        Be: { color: 0x65a30d, radius: 0.68 },
+        Li: { color: 0x9333ea, radius: 0.95 },
+        Na: { color: 0x7c3aed, radius: 1.10 },
+        Cs: { color: 0x6d28d9, radius: 1.40 },
+        Ca: { color: 0x166534, radius: 1.15 },
+        Ti: { color: 0x64748b, radius: 1.05 },
+        Zn: { color: 0x6b7280, radius: 0.95 },
+        U:  { color: 0x0891b2, radius: 1.20 },
         DEFAULT: { color: 0x475569, radius: 0.60 }
       };
       const elInfo = (sym) => ELEMENT[sym] || ELEMENT.DEFAULT;
@@ -1483,9 +1598,13 @@ $$$$`,
         camera.position.z = Math.max((radius + 1.8) / Math.sin(Math.min(vFov, hFov) / 2), 12);
       }
 
-      // Build ball-and-stick from atom/bond lists. Hydrogens hidden for a clean look.
+      // Build ball-and-stick from atom/bond lists. Hydrogens are hidden for a
+      // clean look, except on molecules so small that dropping them would
+      // leave a lone sphere — ammonia, hydrogen fluoride, chloromethane.
       function buildFromAtomsBonds(atoms, bonds) {
-        const keep = atoms.map(a => a.el !== 'H');
+        const heavy = atoms.reduce((n, a) => n + (a.el !== 'H' ? 1 : 0), 0);
+        const showH = heavy <= 3;
+        const keep = atoms.map(a => showH || a.el !== 'H');
 
         const center = new THREE.Vector3();
         let n = 0;
@@ -1578,6 +1697,19 @@ $$$$`,
           return false;
         }
       }
+
+      // Tear the current model out of the scene and draw a different record.
+      // Only the bond cylinders own per-mesh geometry; the shared sphere and
+      // the cached materials are reused across molecules and must survive.
+      motwDraw = function (text) {
+        for (let i = molecule.children.length - 1; i >= 0; i--) {
+          const child = molecule.children[i];
+          molecule.remove(child);
+          if (child.geometry && child.geometry !== sphereGeo) child.geometry.dispose();
+        }
+        molecule.rotation.set(0, 0, 0);
+        return buildFromSDF(text);
+      };
 
       // Fallback shape if no record is available at all: a simple benzene ring.
       function fallbackBenzene() {

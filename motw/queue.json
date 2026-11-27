@@ -1,0 +1,398 @@
+{
+  "_about": "Molecule of the Week rotation. The page picks an entry from `queue` by counting weeks forward from `anchor`. A week listed in `overrides` uses that entry instead and does NOT consume a queue slot, so the queue resumes where it left off the following week. Structures are served from motw/sdf/<cid>.sdf, pre-fetched from PubChem (or generated via NCI CACTUS) so the page never depends on a live API call.",
+  "_fields": "name, formula (display string; digit runs become subscripts), cid (PubChem), url (optional, overrides the default compound link), tag (chemical class shown in the card header), desc (two sentences), note (internal, never rendered)",
+  "anchor": "2026-11-23",
+
+  "overrides": {
+    "2026-11-23": {
+      "name": "2,5-Dimethylpyrazine",
+      "formula": "C6H8N2",
+      "cid": 31252,
+      "tag": "Alkylpyrazine Flavor Compound",
+      "desc": "2,5-Dimethylpyrazine is an alkylpyrazine that carries the toasted aroma of tea, bread, seafood, and cheese, and is manufactured as a food flavoring and odorant. It forms through the Maillard reaction between amines and reducing sugars during roasting and baking, and is a prominent odor component of roasted pecans."
+    }
+  },
+
+  "queue": [
+    {
+      "name": "Uranocene",
+      "formula": "C16H16U",
+      "cid": 129654785,
+      "tag": "Organoactinide Sandwich Complex",
+      "desc": "Uranocene is an organouranium sandwich compound in which a uranium(IV) center sits between two planar cyclooctatetraenide rings. Intensely air-sensitive, it showed that the actinides form covalent organometallic complexes much like the transition metals, and it remains a benchmark for studying 5f-orbital bonding.",
+      "note": "PubChem lists the formula as C16H12U; U(eta8-C8H8)2 is C16H16U, which is what the card shows. The structure is a generated D8h geometry (U-C 2.65 A) because PubChem has no 3D record and CACTUS cannot build it."
+    },
+    {
+      "name": "Urea",
+      "formula": "CH4N2O",
+      "cid": 1176,
+      "tag": "Diamide of Carbonic Acid",
+      "desc": "Urea is the nitrogen-rich end product of protein metabolism in mammals and the most widely used nitrogen fertilizer on Earth. Friedrich Wohler's 1828 synthesis of it from ammonium cyanate collapsed the idea that organic compounds could only come from living things.",
+      "note": "Planar molecule, so a flat-looking render is correct."
+    },
+    {
+      "name": "1,6-Naphthyridine",
+      "formula": "C8H6N2",
+      "cid": 67488,
+      "tag": "Fused Diazanaphthalene Heterocycle",
+      "desc": "1,6-Naphthyridine is one of the six diazanaphthalene isomers, pairing two fused pyridine rings in a single flat aromatic system. Its two basic nitrogens and planar face make the scaffold a recurring core in kinase inhibitors and antibacterial leads.",
+      "note": "Planar aromatic, so a flat-looking render is correct."
+    },
+    {
+      "name": "Arecoline",
+      "formula": "C8H13NO2",
+      "cid": 2230,
+      "tag": "Pyridine Alkaloid",
+      "desc": "Arecoline is the principal alkaloid of the areca nut, chewed with betel leaf by hundreds of millions of people across South and Southeast Asia. A muscarinic agonist, it produces mild stimulation, and chronic use is linked to oral submucous fibrosis and cancer."
+    },
+    {
+      "name": "Cetylpyridinium chloride",
+      "formula": "C21H38ClN",
+      "cid": 31239,
+      "tag": "Quaternary Ammonium Surfactant",
+      "desc": "Cetylpyridinium chloride is a cationic surfactant whose charged pyridinium head and sixteen-carbon tail let it insert into and rupture microbial membranes. It is the active antiseptic in many mouthwashes, throat sprays, and lozenges."
+    },
+    {
+      "name": "Ammonia",
+      "formula": "NH3",
+      "cid": 222,
+      "tag": "Binary Pnictogen Hydride",
+      "desc": "Ammonia underwrites roughly half the world's food supply, converted into nitrogen fertilizer after the Haber-Bosch process fixes it from atmospheric nitrogen. Because burning it releases no carbon dioxide, it is now also being pursued as a hydrogen carrier and a shipping fuel.",
+      "note": "PubChem reports the Hill-order formula H3N; the card shows the conventional NH3."
+    },
+    {
+      "name": "Ascorbic acid",
+      "formula": "C6H8O6",
+      "cid": 54670067,
+      "tag": "Enediol Lactone Vitamin",
+      "desc": "Ascorbic acid, vitamin C, is an essential nutrient for humans because we lack the final enzyme needed to make it. It acts as a cofactor for the hydroxylases that build collagen, a role its deficiency disease, scurvy, makes brutally clear."
+    },
+    {
+      "name": "Dodecahedrane",
+      "formula": "C20H20",
+      "cid": 123218,
+      "tag": "Platonic Polyhedral Hydrocarbon",
+      "desc": "Dodecahedrane is the Platonic hydrocarbon: twenty CH units sitting at the vertices of a regular dodecahedron. Leo Paquette's group reached it in 1982 after a twenty-three-step synthesis, capping a decades-long race for the most symmetric hydrocarbon possible."
+    },
+    {
+      "name": "Perovskite",
+      "formula": "CaTiO3",
+      "cid": 162251,
+      "tag": "ABX3 Oxide Lattice",
+      "desc": "Perovskite is calcium titanate, and the namesake of an entire structural family of ABX3 materials. Lead-halide perovskites built on that same lattice have carried solar cell efficiency from under 4% to beyond 25% in little more than a decade.",
+      "note": "Ionic lattice: the record is a bare formula unit with no bonds, so the viewer shows five separated spheres rather than a molecule."
+    },
+    {
+      "name": "Adenosine triphosphate",
+      "formula": "C10H16N5O13P3",
+      "cid": 5957,
+      "tag": "Nucleoside Triphosphate",
+      "desc": "Adenosine triphosphate is the universal energy currency of the cell, releasing usable free energy when its terminal phosphoanhydride bond is hydrolyzed. A resting adult cycles through something on the order of their own body weight in ATP every day."
+    },
+    {
+      "name": "Aristolochic acid I",
+      "formula": "C17H11NO7",
+      "cid": 2236,
+      "tag": "Nitrophenanthrene Carboxylic Acid",
+      "desc": "Aristolochic acid I is a nitrophenanthrene carboxylic acid from Aristolochia vines long used in herbal medicine. It is both a potent kidney toxin and a mutagen, causing Balkan endemic nephropathy and leaving a distinctive adenine-to-thymine signature in urinary tract cancers."
+    },
+    {
+      "name": "Azadirachtin",
+      "formula": "C35H44O16",
+      "cid": 5281303,
+      "tag": "Tetranortriterpenoid Limonoid",
+      "desc": "Azadirachtin is the main insecticidal limonoid of the neem tree, a tetranortriterpenoid carrying sixteen stereocenters that frustrated synthetic chemists for more than twenty years. It disrupts insect molting hormones while remaining nearly harmless to mammals.",
+      "note": "No 3D record available from PubChem or CACTUS; renders flat, which looks crowded for a molecule this size."
+    },
+    {
+      "name": "Tetramethylsilane",
+      "formula": "C4H12Si",
+      "cid": 6396,
+      "tag": "Tetraalkylsilane NMR Reference",
+      "desc": "Tetramethylsilane is the zero point of NMR spectroscopy: its twelve equivalent, heavily shielded protons define 0 ppm on both the proton and carbon-13 chemical shift scales. Volatile, inert, and perfectly symmetric, it is the reference nearly every spectrum is measured against."
+    },
+    {
+      "name": "Clofazimine",
+      "formula": "C27H22Cl2N4",
+      "cid": 2794,
+      "tag": "Riminophenazine Antimycobacterial",
+      "desc": "Clofazimine is a riminophenazine dye that accumulates inside macrophages and slowly kills mycobacteria. A pillar of multidrug therapy for leprosy, it tints patients' skin red-brown, and it has re-emerged in regimens for drug-resistant tuberculosis."
+    },
+    {
+      "name": "Trifluoromethyltrimethylsilane",
+      "formula": "C4H9F3Si",
+      "cid": 552549,
+      "tag": "Nucleophilic Trifluoromethylating Reagent",
+      "desc": "Trimethyl(trifluoromethyl)silane, the Ruppert-Prakash reagent, is the workhorse source of nucleophilic trifluoromethyl groups. Activated by fluoride, it delivers CF3 to carbonyls in a reaction behind countless fluorinated pharmaceutical and agrochemical candidates."
+    },
+    {
+      "name": "Isopropylideneglycerol",
+      "formula": "C6H12O3",
+      "cid": 7528,
+      "tag": "Cyclic Acetal of Glycerol",
+      "desc": "Isopropylideneglycerol, better known as solketal, is the acetonide of glycerol: a cyclic ketal that masks two of glycerol's three hydroxyls and leaves the third free. Made from surplus biodiesel glycerol, it serves as a green solvent, a fuel additive, and a chiral building block."
+    },
+    {
+      "name": "9-Fluorenylmethyloxycarbonyl chloride",
+      "formula": "C15H11ClO2",
+      "cid": 34367,
+      "tag": "Chloroformate Protecting-Group Reagent",
+      "desc": "9-Fluorenylmethyl chloroformate installs the Fmoc group, the base-labile amine protection that made solid-phase peptide synthesis routine. Because piperidine strips it under mild conditions, Fmoc chemistry underpins most automated peptide synthesizers in use today."
+    },
+    {
+      "name": "Sulfuryl chloride fluoride",
+      "formula": "SO2ClF",
+      "cid": 26159,
+      "tag": "Mixed Sulfuryl Halide",
+      "desc": "Sulfuryl chloride fluoride is a mixed sulfuryl halide and a famously inert, superacid-compatible solvent. George Olah used it to stabilize and directly observe carbocations at low temperature, work recognized by the 1994 Nobel Prize in Chemistry.",
+      "note": "PubChem reports the Hill-order formula ClFO2S; the card shows SO2ClF."
+    },
+    {
+      "name": "Santalols",
+      "formula": "C15H24O",
+      "cid": 11085337,
+      "tag": "Sesquiterpene Alcohol",
+      "desc": "The santalols are the sesquiterpene alcohols that dominate sandalwood oil and give it that warm, lingering, milky-woody scent. With Santalum trees slow-growing and heavily over-harvested, perfumery increasingly leans on synthetic substitutes.",
+      "note": "Structure shown is alpha-santalol, the major component."
+    },
+    {
+      "name": "Isobutyronitrile",
+      "formula": "C4H7N",
+      "cid": 6559,
+      "tag": "Branched Aliphatic Nitrile",
+      "desc": "Isobutyronitrile is a branched aliphatic nitrile, best known as the fragment left behind when the radical initiator AIBN decomposes into two 2-cyanopropyl radicals. It also serves as a solvent and as an intermediate en route to amines and carboxylic acids."
+    },
+    {
+      "name": "N,N-Diisopropyltryptamine",
+      "formula": "C16H24N2",
+      "cid": 26903,
+      "tag": "Substituted Tryptamine",
+      "desc": "N,N-Diisopropyltryptamine is a synthetic tryptamine notable for an effect rare among psychedelics: it distorts hearing rather than vision, shifting perceived pitch. First described by Alexander Shulgin, it remains a pharmacological curiosity and a controlled substance in many countries."
+    },
+    {
+      "name": "Pagodane",
+      "formula": "C20H20",
+      "cid": 145202,
+      "tag": "Polycyclic Cage Hydrocarbon",
+      "desc": "Pagodane is a C20H20 cage hydrocarbon whose four-tiered silhouette resembles a pagoda. Horst Prinzbach designed it as a precursor to dodecahedrane, and its strained, electron-rich central bond made it a testbed for two-electron oxidation chemistry.",
+      "note": "No 3D record from PubChem or CACTUS; renders flat, which badly misrepresents a cage. Worth replacing with generated coordinates before this week comes up."
+    },
+    {
+      "name": "Urobilin",
+      "formula": "C33H42N4O6",
+      "cid": 5280819,
+      "tag": "Linear Tetrapyrrole Bile Pigment",
+      "desc": "Urobilin is the linear tetrapyrrole that gives urine its yellow color, formed when gut bacteria reduce heme-derived bilirubin and the body reabsorbs and excretes the product. Its concentration is a visible readout of hydration."
+    },
+    {
+      "name": "Fipronil",
+      "formula": "C12H4Cl2F6N4OS",
+      "cid": 3352,
+      "tag": "Phenylpyrazole Insecticide",
+      "desc": "Fipronil is a phenylpyrazole insecticide that blocks GABA-gated chloride channels, which are far more sensitive in insects than in mammals. Widely used against fleas, ticks, and termites, it is under continuing scrutiny for its toxicity to bees."
+    },
+    {
+      "name": "Akuammine",
+      "formula": "C22H26N2O4",
+      "cid": 13491909,
+      "tag": "Monoterpene Indole Alkaloid",
+      "desc": "Akuammine is an indole alkaloid from the seeds of the West African tree Picralima nitida, used traditionally for pain and fever. Structurally kin to the strychnine family, it binds opioid receptors weakly and has drawn interest as an unusual non-morphinan analgesic scaffold."
+    },
+    {
+      "name": "Zinc phosphide",
+      "formula": "Zn3P2",
+      "cid": 25113606,
+      "tag": "Metal Phosphide Semiconductor",
+      "desc": "Zinc phosphide is a dark gray rodenticide that releases toxic phosphine gas on contact with stomach acid. The same reaction makes it a convenient laboratory phosphine source, and its semiconducting properties have been explored for thin-film solar absorbers.",
+      "note": "Ionic solid: the record has no bonds, so the viewer shows separated spheres. PubChem reports P2Zn3; the card shows Zn3P2."
+    },
+    {
+      "name": "Hydrogen fluoride",
+      "formula": "HF",
+      "cid": 14917,
+      "tag": "Hydrogen Halide",
+      "desc": "Hydrogen fluoride is the gateway to nearly every fluorine-containing product, from refrigerants and fluoropolymers to enriched uranium. Hydrogen bonding makes it only a weak acid in water, yet it penetrates skin readily and attacks bone, which makes exposure acutely dangerous.",
+      "note": "PubChem reports the Hill-order formula FH; the card shows HF."
+    },
+    {
+      "name": "Ethanolamine",
+      "formula": "C2H7NO",
+      "cid": 700,
+      "tag": "Amino Alcohol",
+      "desc": "Ethanolamine is the simplest molecule carrying both an amine and an alcohol, which makes it unusually versatile. It scrubs carbon dioxide and hydrogen sulfide from industrial gas streams, and as a phospholipid head group it is a structural component of every cell membrane."
+    },
+    {
+      "name": "Pentachlorophenol",
+      "formula": "C6HCl5O",
+      "cid": 992,
+      "tag": "Polychlorinated Phenol",
+      "desc": "Pentachlorophenol was once applied by the millions of pounds as a wood preservative, herbicide, and general biocide. An uncoupler of oxidative phosphorylation, it is persistent and toxic enough that the Stockholm Convention listed it for global restriction in 2015."
+    },
+    {
+      "name": "Usnic acid",
+      "formula": "C18H16O7",
+      "cid": 5646,
+      "tag": "Dibenzofuran Lichen Metabolite",
+      "desc": "Usnic acid is a yellow dibenzofuran made by many lichens, where it deters grazing and screens ultraviolet light. Antibacterial and used in some deodorants and sunscreens, it drew regulatory warnings after weight-loss supplements containing it caused liver failure."
+    },
+    {
+      "name": "Cesium dodecaborate",
+      "formula": "Cs2B12H12",
+      "cid": 71306871,
+      "tag": "closo-Borate Cluster Salt",
+      "desc": "Cesium dodecaborate pairs cesium cations with the closo-borate cage [B12H12]2-, whose twelve borons share a delocalized three-dimensional aromatic bond of remarkable stability. Weakly coordinating anions like it are prized in catalysis and in battery electrolytes.",
+      "note": "PubChem reports B12Cs2 for this record; the card shows the conventional Cs2B12H12."
+    },
+    {
+      "name": "D-Psicose",
+      "formula": "C6H12O6",
+      "cid": 441036,
+      "tag": "Rare Ketohexose",
+      "desc": "D-Psicose, marketed as allulose, is a rare ketohexose epimer of fructose that tastes about 70% as sweet as table sugar but is barely metabolized. Delivering almost no calories and leaving blood glucose nearly untouched, it has become a commercial sugar substitute."
+    },
+    {
+      "name": "Antimony triselenide",
+      "formula": "Sb2Se3",
+      "cid": 6914521,
+      "tag": "Layered Chalcogenide Semiconductor",
+      "desc": "Antimony triselenide is a ribbon-structured semiconductor with a band gap near 1.2 eV, close to the optimum for a single-junction solar cell. Built from just two earth-abundant elements, it is a leading candidate for low-cost thin-film photovoltaics."
+    },
+    {
+      "name": "Chloromethane",
+      "formula": "CH3Cl",
+      "cid": 6327,
+      "tag": "Halomethane",
+      "desc": "Chloromethane is the simplest chloroalkane, released in enormous quantities by oceans and biomass burning as well as by industry. Once common as a refrigerant, it now serves mainly as a methylating agent and as the feedstock for silicone production."
+    },
+    {
+      "name": "Ammonium tetrafluoroberyllate",
+      "formula": "(NH4)2BeF4",
+      "cid": 3465632,
+      "tag": "Tetrafluoroberyllate Salt",
+      "desc": "Ammonium tetrafluoroberyllate contains the tetrahedral [BeF4]2- anion, a close structural mimic of phosphate that biochemists use to freeze enzymes mid-reaction. It is also an intermediate in refining beryllium metal, an element whose dust causes chronic lung disease.",
+      "note": "No PubChem record for the ammonium salt; the structure shown is the BeF4(2-) anion (CID 3465632), and it carries no bonds, so the viewer shows separated spheres."
+    },
+    {
+      "name": "Fluvoxamine",
+      "formula": "C15H21F3N2O2",
+      "cid": 5324346,
+      "tag": "Selective Serotonin Reuptake Inhibitor",
+      "desc": "Fluvoxamine was the first SSRI brought to market and is still prescribed for depression and obsessive-compulsive disorder. A potent sigma-1 receptor agonist as well, it was studied during COVID-19 for its ability to dampen inflammatory signaling."
+    },
+    {
+      "name": "closo-Dicarbadodecaboranes",
+      "formula": "C2B10H12",
+      "cid": 17750431,
+      "tag": "Icosahedral Carborane Cluster",
+      "desc": "closo-Dicarbadodecaboranes are icosahedral C2B10H12 cages whose three-dimensional delocalized bonding makes them thermally robust and remarkably inert. Chemists exploit them as boron-rich pharmacophores, as bulky ligand scaffolds, and in boron neutron capture therapy.",
+      "note": "Structure shown is the ortho isomer, o-carborane, as a generated regular icosahedron (1.78 A edges) because PubChem has only a 2D record and CACTUS returns a flat cage. PubChem reports C2H2B10; the card shows C2B10H12."
+    },
+    {
+      "name": "Dimethyl sulfoxide",
+      "formula": "C2H6OS",
+      "cid": 679,
+      "tag": "Polar Aprotic Sulfoxide Solvent",
+      "desc": "Dimethyl sulfoxide dissolves almost anything and carries its solutes straight through skin. A byproduct of wood pulping, it is the standard cryoprotectant for freezing cells and one of the workhorse solvents of organic and biological chemistry."
+    },
+    {
+      "name": "Sodium selenite",
+      "formula": "Na2SeO3",
+      "cid": 24934,
+      "tag": "Inorganic Selenium Oxoanion Salt",
+      "desc": "Sodium selenite supplies selenium, the trace element required by the glutathione peroxidases that defend cells against oxidative damage. The margin between essential and toxic is unusually narrow, making it a standing lesson in dose-dependent nutrition.",
+      "note": "PubChem reports Na2O3Se; the card shows Na2SeO3."
+    },
+    {
+      "name": "Delta-8-Tetrahydrocannabinol",
+      "formula": "C21H30O2",
+      "cid": 638026,
+      "tag": "Dibenzopyran Cannabinoid",
+      "desc": "Delta-8-tetrahydrocannabinol differs from the main psychoactive cannabinoid by the position of a single double bond, and is somewhat less potent. Easily made from hemp-derived CBD, it spread through a gap in United States hemp regulation that many states have since moved to close."
+    },
+    {
+      "name": "Sodium butyrate",
+      "formula": "C4H7NaO2",
+      "cid": 5222465,
+      "tag": "Short-Chain Fatty Acid Salt",
+      "desc": "Sodium butyrate is the salt of the short-chain fatty acid that gut bacteria produce by fermenting dietary fiber. It fuels colon cells directly and inhibits histone deacetylases, tying what we eat to which of our genes are switched on."
+    },
+    {
+      "name": "L-Lysine",
+      "formula": "C6H14N2O2",
+      "cid": 5962,
+      "tag": "Basic Essential Amino Acid",
+      "desc": "L-Lysine is one of the nine amino acids humans cannot synthesize, and the one most often limiting in cereal-based diets. Fermentation plants turn out millions of tons a year for animal feed, and its side-chain amine anchors the crosslinks that stiffen collagen."
+    },
+    {
+      "name": "Zygadenine",
+      "formula": "C27H43NO7",
+      "cid": 442987,
+      "tag": "Steroidal Veratrum Alkaloid",
+      "desc": "Zygadenine is a steroidal alkaloid of death camas, a spring wildflower that poisons grazing sheep and has killed foragers who mistook its bulbs for wild onion. Like the related veratrum alkaloids, it jams voltage-gated sodium channels open."
+    },
+    {
+      "name": "Limonene",
+      "formula": "C10H16",
+      "cid": 440917,
+      "tag": "Cyclic Monoterpene",
+      "desc": "D-Limonene is the cyclic monoterpene behind the smell of orange peel, recovered by the ton as a byproduct of citrus juicing. It works as a biodegradable degreaser and green solvent, while its mirror image smells instead of pine and turpentine."
+    },
+    {
+      "name": "Carvone",
+      "formula": "C10H14O",
+      "cid": 7439,
+      "tag": "Chiral Monoterpenoid Ketone",
+      "desc": "Carvone is the textbook proof that enantiomers can smell different: R-carvone reads as spearmint, S-carvone as caraway. The same nose distinguishes the two mirror images because olfactory receptors are themselves chiral."
+    },
+    {
+      "name": "2-Acetyl-1-pyrroline",
+      "formula": "C6H9NO",
+      "cid": 522834,
+      "tag": "Maillard Aroma Heterocycle",
+      "desc": "2-Acetyl-1-pyrroline is the smell of fresh bread crust, jasmine rice, and popcorn, detectable by the human nose at parts per trillion. A Maillard product formed from proline and sugars during baking, it is unstable enough to fade as bread goes stale."
+    },
+    {
+      "name": "p-Cymene",
+      "formula": "C10H14",
+      "cid": 7463,
+      "tag": "Aromatic Monoterpene",
+      "desc": "p-Cymene is an aromatic monoterpene abundant in thyme and cumin oils and the precursor to both thymol and carvacrol. Industry makes it from toluene and propene, and it offers a renewable route to p-cresol."
+    },
+    {
+      "name": "Ethyl benzoate",
+      "formula": "C9H10O2",
+      "cid": 7165,
+      "tag": "Aromatic Carboxylic Ester",
+      "desc": "Ethyl benzoate is a simple ester with a sweet, fruity, faintly wintergreen smell, used in perfumes and artificial flavors. Made by Fischer esterification of benzoic acid with ethanol, it is often the first ester a student makes in the teaching laboratory."
+    },
+    {
+      "name": "Cuminaldehyde",
+      "formula": "C10H12O",
+      "cid": 326,
+      "tag": "Aromatic Terpenoid Aldehyde",
+      "desc": "Cuminaldehyde is the aldehyde responsible for the warm, pungent smell of cumin seed, and it turns up in eucalyptus and myrrh as well. Beyond flavoring and perfumery, it shows antifungal activity and inhibits tyrosinase."
+    },
+    {
+      "name": "Lithium bis(trifluoromethanesulfonyl)imide",
+      "formula": "C2F6LiNO4S2",
+      "cid": 87103854,
+      "tag": "Weakly Coordinating Imide Salt",
+      "desc": "Lithium bis(trifluoromethanesulfonyl)imide pairs lithium with an anion so charge-delocalized and weakly coordinating that the salt dissolves readily and leaves lithium ions free to migrate. It is a standard lithium-battery electrolyte salt and a common ionic-liquid component.",
+      "note": "PubChem's record for this CID carries an extra hydrogen (C2HF6LiNO4S2); the card shows the salt formula C2F6LiNO4S2."
+    },
+    {
+      "name": "Dichlorodiphenyltrichloroethane",
+      "formula": "C14H9Cl5",
+      "cid": 3036,
+      "tag": "Organochlorine Insecticide",
+      "desc": "DDT suppressed typhus and malaria on a scale that won Paul Muller a Nobel Prize, then became the emblem of chemical pollution after Rachel Carson's Silent Spring traced its accumulation up the food chain. Most agricultural use is now banned worldwide."
+    },
+    {
+      "name": "Glyceryl trioleate",
+      "formula": "C57H104O6",
+      "cid": 5497163,
+      "tag": "Unsaturated Triacylglycerol",
+      "desc": "Glyceryl trioleate, or triolein, is the triglyceride of three oleic acid chains and the dominant fat in olive oil. The single cis double bond in each chain kinks it enough to keep the fat liquid, which is why unsaturated fats are oils and saturated fats are solids."
+    }
+  ]
+}
