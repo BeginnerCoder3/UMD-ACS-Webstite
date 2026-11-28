@@ -353,15 +353,19 @@
         <!-- Left: chapter photo -->
         <div class="reveal">
           <figure class="border border-acs-line bg-white p-3">
-            <!-- Source is 606x343. Left to its natural ratio rather than cropped to a
-                 fixed height: object-cover at 460px would cut the people off both
-                 edges and upscale a low-res original. -->
-            <img src="images/image.jpg" width="606" height="343"
-                 alt="ACS Student Chapter members holding the chapter blanket at the ACS national meeting in Boston"
+            <!-- Web copy of "What is ACS Picture.jpeg": a 4032x3024 original cropped
+                 down to the group, dropping the empty ceiling, floor and bare side
+                 wall. Nobody is cut. The result is 1.77:1, near enough to the 1.767
+                 of the photo it replaced that this two-column layout keeps the
+                 proportions it was built around. Left to its natural ratio rather
+                 than forced to a fixed height, so a wide group shot never gets
+                 people trimmed off the ends. -->
+            <img src="images/what-is-acs.jpg" width="1600" height="904"
+                 alt="ACS Student Chapter members standing together at the front of a classroom"
                  loading="lazy" decoding="async"
                  class="w-full h-auto object-contain">
             <figcaption class="mt-3 px-1 pb-1 flex items-center justify-between gap-4">
-              <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-navy">ACS Goes to Boston</span>
+              <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-navy">Guest Speaker: Krystle McClain</span>
               <span class="text-[11px] text-acs-slate">Fig. 1</span>
             </figcaption>
           </figure>
