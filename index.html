@@ -132,6 +132,30 @@
       .img-wm { display: none; }
     }
 
+    /* Club Highlights carousel. Photos and caption blocks are both stacked into a
+       single grid cell (grid-area 1/1) rather than absolutely positioned: the
+       cell keeps the height of the tallest slide, so cross-fading between
+       captions of different lengths never shifts the layout. visibility — not
+       opacity alone — is what takes an inactive slide out of the tab order and
+       away from screen readers. */
+    .hl-stack > * { grid-area: 1 / 1; }
+    .hl-photo, .hl-pane {
+      opacity: 0; visibility: hidden;
+      transition: opacity .55s ease, visibility .55s ease;
+    }
+    .hl-photo.is-active, .hl-pane.is-active { opacity: 1; visibility: visible; }
+
+
+    /* Indicator bars. The active state is driven purely by aria-current, so the
+       script sets one attribute and never juggles utility classes. */
+    .hl-dot > span {
+      display: block; height: 3px; width: 2rem; background: #CBD5E1;
+      transition: background-color .25s ease, width .25s ease;
+    }
+    .hl-dot:hover > span { background: #FFC700; }
+    .hl-dot[aria-current="true"] > span { background: #003A70; width: 3rem; }
+    .hl-dot:focus-visible { outline: 2px solid #003A70; outline-offset: 4px; }
+
     /* Hairline separator between inline meta items */
     .meta-sep > * + *::before { content: ''; display: inline-block; width: 1px; height: 12px; background: #CBD5E1; margin: 0 .85rem; vertical-align: -2px; }
 
@@ -154,6 +178,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { transition: none; opacity: 1; transform: none; }
+      .hl-photo, .hl-pane, .hl-dot > span { transition: none; }
+      #hl-frame { transition: none; }
       * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
@@ -298,6 +324,7 @@
             <a href="#home" class="nav-link hover:text-acs-ink transition-colors duration-200">Home</a>
             <a href="#about" class="nav-link hover:text-acs-ink transition-colors duration-200">About</a>
             <a href="#events" class="nav-link hover:text-acs-ink transition-colors duration-200">Events</a>
+            <a href="#highlights" class="nav-link hover:text-acs-ink transition-colors duration-200">Highlights</a>
             <a href="#tutoring" class="nav-link hover:text-acs-ink transition-colors duration-200">Tutoring</a>
             <a href="resources/" class="hover:text-acs-ink transition-colors duration-200">Resources</a>
             <a href="#faq" class="nav-link hover:text-acs-ink transition-colors duration-200">FAQ</a>
@@ -321,6 +348,7 @@
         <a href="#home" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">Home</a>
         <a href="#about" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">About</a>
         <a href="#events" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">Events</a>
+        <a href="#highlights" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">Highlights</a>
         <a href="#tutoring" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">Tutoring</a>
         <a href="resources/" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">Resources</a>
         <a href="#faq" class="mobile-link block px-4 py-3 hover:bg-acs-mist transition-colors">FAQ</a>
@@ -353,15 +381,16 @@
         <!-- Left: chapter photo -->
         <div class="reveal">
           <figure class="border border-acs-line bg-white p-3">
-            <!-- Source is 606x343. Left to its natural ratio rather than cropped to a
-                 fixed height: object-cover at 460px would cut the people off both
-                 edges and upscale a low-res original. -->
-            <img src="images/image.jpg" width="606" height="343"
-                 alt="ACS Student Chapter members holding the chapter blanket at the ACS national meeting in Boston"
+            <!-- Web copy of "What is ACS Picture.jpeg", cropped to drop the empty
+                 ceiling and side wall of the original 4:3 frame; no one is cut.
+                 Left to its natural ratio rather than forced to a fixed height,
+                 so a wide group shot never gets people trimmed off the ends. -->
+            <img src="images/what-is-acs.jpg" width="1600" height="904"
+                 alt="ACS Student Chapter members standing together at the front of a classroom"
                  loading="lazy" decoding="async"
                  class="w-full h-auto object-contain">
             <figcaption class="mt-3 px-1 pb-1 flex items-center justify-between gap-4">
-              <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-navy">ACS Goes to Boston</span>
+              <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-navy">Guest Speaker: Krystle McClain</span>
               <span class="text-[11px] text-acs-slate">Fig. 1</span>
             </figcaption>
           </figure>
@@ -455,6 +484,115 @@
       <p id="events-empty" class="hidden mt-6 border border-acs-line bg-white px-6 py-8 text-center text-acs-ink/70">
         No events match this filter yet. Try <span class="font-semibold text-acs-navy">All</span>, or check back soon.
       </p>
+    </div>
+  </section>
+
+  <!-- ========================= CLUB HIGHLIGHTS ========================= -->
+  <section id="highlights" class="relative overflow-hidden py-20 lg:py-28 bg-acs-cream">
+      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:38px;top:432px;width:540px;transform:rotate(-7deg)">
+      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:881px;top:44px;width:540px;transform:rotate(8deg)">
+      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:702px;top:688px;width:540px;transform:rotate(-5deg)">
+
+    <div class="section-body mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal max-w-3xl">
+        <span class="eyebrow">From This Year</span>
+        <h2 class="mt-6 font-display font-semibold text-4xl sm:text-5xl leading-[1.1] tracking-tight text-acs-navy">Club Highlights</h2>
+        <div class="mt-6 h-[3px] w-16 bg-acs-gold"></div>
+        <p class="mt-6 text-lg text-acs-ink/80">Lab tours, celebrations, and visiting scientists &mdash; a look at what the chapter has been up to this year.</p>
+      </div>
+
+      <!-- Auto-rotating, pausing on hover and on keyboard focus. The slides sit
+           in the markup rather than being built by script, so the captions are
+           real page content and the first one still reads with JS off. -->
+      <div id="highlights-carousel" class="reveal reveal-delay-1 mt-12 border border-acs-line bg-white"
+           role="group" aria-roledescription="carousel" aria-label="Club highlights">
+        <div class="grid lg:grid-cols-12">
+
+          <!-- Left: the photo. The aspect-ratio box fixes the height before the
+               images load, so nothing reflows and the two columns stay level. -->
+          <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-acs-line bg-acs-mist">
+            <!-- The three photos are not the same shape: the Wang Lab group shot is
+                 landscape, the other two are portrait. Rather than crop them all to
+                 one frame — which would clip the people on the ends of the group
+                 shot — the frame takes the shape of whichever photo is showing, so
+                 every slide fills its space exactly with no bars and nothing cut.
+                 The height is carried by padding-top rather than aspect-ratio
+                 because a percentage padding transitions smoothly everywhere, and
+                 it is set inline for the first slide so the card never resizes on
+                 load. A photo swapped in later only needs its real width/height on
+                 the <img>; the script reads the ratio from data-ratio. -->
+            <div id="hl-frame" class="relative overflow-hidden transition-[padding-top] duration-500 ease-out"
+                 style="padding-top: 69.231%">
+              <div class="hl-stack absolute inset-0 grid">
+                <div class="hl-photo is-active h-full w-full" data-ratio="1.44444">
+                  <img src="images/highlights/wang-lab-tour.jpg" alt="Nine chapter members wearing safety goggles standing together in the Wang Lab"
+                       width="1170" height="810" decoding="async" draggable="false"
+                       class="h-full w-full object-cover">
+                </div>
+                <div class="hl-photo h-full w-full" data-ratio="0.91438">
+                  <img src="images/highlights/mole-day.jpg" alt="Two students holding chemistry pun signs at the Mole Day celebration, with snacks and stickers on the table behind them"
+                       width="1463" height="1600" loading="lazy" decoding="async" draggable="false"
+                       class="h-full w-full object-cover">
+                </div>
+                <div class="hl-photo h-full w-full" data-ratio="1.25000">
+                  <img src="images/highlights/speaker-series.jpg" alt="Students seated in a lecture room watching Perry Gerakines present slides on cosmic ice laboratory research"
+                       width="1600" height="1280" loading="lazy" decoding="async" draggable="false"
+                       class="h-full w-full object-cover">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: synced caption, with the controls pinned to the bottom -->
+          <div class="lg:col-span-5 flex flex-col p-7 sm:p-9">
+            <div class="hl-stack grid" aria-live="polite">
+            <div class="hl-pane is-active">
+              <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-slate">01 / 03</p>
+              <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl leading-snug text-acs-navy">Wang Lab Tour</h3>
+              <div class="mt-5 h-[3px] w-12 bg-acs-gold"></div>
+              <p class="mt-5 text-[15px] leading-relaxed text-acs-ink/80">Members got an inside look at active chemistry research during our visit to the Wang Lab, exploring instrumentation, ongoing projects, and day-to-day life in an academic research group.</p>
+            </div>
+            <div class="hl-pane">
+              <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-slate">02 / 03</p>
+              <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl leading-snug text-acs-navy">Mole Day Celebration</h3>
+              <div class="mt-5 h-[3px] w-12 bg-acs-gold"></div>
+              <p class="mt-5 text-[15px] leading-relaxed text-acs-ink/80">Students gathered to celebrate Avogadro&rsquo;s number with chemistry-themed games, snacks, and trivia&mdash;bringing together majors from across campus for an evening of science and community.</p>
+            </div>
+            <div class="hl-pane">
+              <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-slate">03 / 03</p>
+              <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl leading-snug text-acs-navy">Speaker Series: Perry Gerakines</h3>
+              <div class="mt-5 h-[3px] w-12 bg-acs-gold"></div>
+              <p class="mt-5 text-[15px] leading-relaxed text-acs-ink/80">NASA Goddard astrochemist Perry Gerakines joined us to share his research on interstellar ices, spectroscopy, and astrobiology, followed by an interactive Q&amp;A on careers in space science.</p>
+            </div>
+            </div>
+
+            <div class="mt-auto pt-9 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-3">
+              <button type="button" class="hl-dot py-2" data-hl-go="0"
+                      aria-current="true"
+                      aria-label="Show highlight 1: Wang Lab Tour"><span></span></button>
+              <button type="button" class="hl-dot py-2" data-hl-go="1"
+                      aria-current="false"
+                      aria-label="Show highlight 2: Mole Day Celebration"><span></span></button>
+              <button type="button" class="hl-dot py-2" data-hl-go="2"
+                      aria-current="false"
+                      aria-label="Show highlight 3: Speaker Series: Perry Gerakines"><span></span></button>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="hl-prev" aria-label="Previous highlight"
+                        class="h-11 w-11 flex items-center justify-center border border-acs-line text-acs-navy hover:bg-acs-gold hover:border-acs-gold transition-colors duration-200">
+                  <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                </button>
+                <button type="button" id="hl-next" aria-label="Next highlight"
+                        class="h-11 w-11 flex items-center justify-center border border-acs-line text-acs-navy hover:bg-acs-gold hover:border-acs-gold transition-colors duration-200">
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </section>
 
@@ -819,56 +957,6 @@
   </section>
 
   <!-- ============================= RESOURCES PREVIEW ============================= -->
-  <section id="resources" class="relative overflow-hidden py-20 lg:py-28 bg-white">
-      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:51px;top:419px;width:540px;transform:rotate(-9deg)">
-      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:863px;top:31px;width:540px;transform:rotate(7deg)">
-      <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-18.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm" style="left:679px;top:667px;width:540px;transform:rotate(-6deg)">
-
-    <div class="section-body mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="reveal max-w-3xl">
-        <span class="eyebrow">Highlights</span>
-        <h2 class="mt-6 font-display font-semibold text-4xl sm:text-5xl leading-[1.1] tracking-tight text-acs-navy">Resources &amp; Highlights</h2>
-        <div class="mt-6 h-[3px] w-16 bg-acs-gold"></div>
-        <p class="mt-6 text-lg text-acs-ink/80">Explore study materials, undergraduate research, and archives from our past events…all in one place!</p>
-        <p class="mt-3 text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-slate">* More coming soon</p>
-      </div>
-
-      <div class="mt-12 grid md:grid-cols-3 border-t border-l border-acs-line bg-white">
-        <!-- Each card is a flex column and each underlined link sits in an mt-auto
-             wrapper, so all four links share one baseline no matter how many lines
-             the blurb above them runs to. -->
-        <a href="https://chem.umd.edu/research" target="_blank" rel="noopener" class="reveal group flex h-full flex-col border-r border-b border-acs-line p-7 hover:bg-acs-sky transition-colors duration-200">
-          <h3 class="font-display font-semibold text-lg text-acs-navy">Undergraduate Research</h3>
-          <p class="mt-2.5 text-sm text-acs-ink/75 leading-relaxed">Explore UMD’s chemistry and biochemistry research to learn more about the groundbreaking work being done across different areas of science and shaping the future.</p>
-          <div class="mt-auto pt-4">
-            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-acs-navy border-b border-acs-gold pb-0.5">UMD Chemistry research <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
-          </div>
-        </a>
-        <a href="#events" class="reveal reveal-delay-1 group flex h-full flex-col border-r border-b border-acs-line p-7 hover:bg-acs-sky transition-colors duration-200">
-          <h3 class="font-display font-semibold text-lg text-acs-navy">Speaker Series Archive</h3>
-          <p class="mt-2.5 text-sm text-acs-ink/75 leading-relaxed">Access saved recordings of our Speaker Series featuring professionals from various industries.</p>
-          <div class="mt-auto pt-4">
-            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-acs-navy border-b border-acs-gold pb-0.5">See past events <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
-          </div>
-        </a>
-        <a href="resources/" class="reveal reveal-delay-2 group flex h-full flex-col border-r border-b border-acs-line p-7 hover:bg-acs-sky transition-colors duration-200">
-          <h3 class="font-display font-semibold text-lg text-acs-navy">Resource Database</h3>
-          <p class="mt-2.5 text-sm text-acs-ink/75 leading-relaxed">A collection of helpful study resources, including practice problems, quizzes, and more!</p>
-          <p class="mt-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-acs-slate">In progress</p>
-          <div class="mt-auto pt-4">
-            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-acs-navy border-b border-acs-gold pb-0.5">Browse the database <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="reveal mt-10">
-        <a href="resources/" class="inline-flex items-center gap-2 bg-acs-navy px-7 py-3.5 text-sm font-semibold tracking-wide text-white hover:bg-acs-gold hover:text-acs-navy transition-colors duration-200">
-          Open the Resource Database <i data-lucide="arrow-right" class="h-4 w-4"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================= FOOTER ============================= -->
   <footer class="relative overflow-hidden bg-acs-navy text-white">
       <img src="Website%20Backgrounds/acs_speaker_series_instagram_posts-20.png" alt="" aria-hidden="true" role="presentation" loading="lazy" decoding="async" draggable="false" class="img-wm img-wm-dark" style="left:555px;top:-10px;width:400px;transform:rotate(7deg)">
@@ -928,6 +1016,78 @@
   <script>
     /* ---------- Lucide icons ---------- */
     function renderIcons() { if (window.lucide) lucide.createIcons(); }
+
+    /* ============================================================
+       CLUB HIGHLIGHTS CAROUSEL
+       Advancing a slide is one class toggle per stack plus one attribute on the
+       indicators; the cross-fade itself is CSS. The timer is torn down and
+       rebuilt rather than left running, so hover, keyboard focus and scrolling
+       the section out of view all genuinely stop it.
+       ============================================================ */
+    (function initHighlights() {
+      const root = document.getElementById('highlights-carousel');
+      if (!root) return;
+      const photos = Array.from(root.querySelectorAll('.hl-photo'));
+      const panes  = Array.from(root.querySelectorAll('.hl-pane'));
+      const dots   = Array.from(root.querySelectorAll('.hl-dot'));
+      const count  = Math.min(photos.length, panes.length);
+      if (count < 2) return;
+
+      const INTERVAL = 5500;                 // long enough to read the caption
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = 0, timer = null, hovered = false, focused = false, onScreen = true;
+
+      // The frame takes the shape of the active photo, so no slide is ever
+      // letterboxed or cropped. Ratio comes from the markup, not from a loaded
+      // image, so the first paint is right even before the photo arrives.
+      const frame = document.getElementById('hl-frame');
+      function fitFrame() {
+        const ratio = parseFloat(photos[index].dataset.ratio);
+        if (frame && ratio > 0) frame.style.paddingTop = (100 / ratio).toFixed(3) + '%';
+      }
+
+      function paint() {
+        fitFrame();
+        photos.forEach((el, i) => el.classList.toggle('is-active', i === index));
+        panes.forEach((el, i) => el.classList.toggle('is-active', i === index));
+        dots.forEach((el, i) => el.setAttribute('aria-current', i === index ? 'true' : 'false'));
+      }
+
+      function go(to) {
+        index = (to + count) % count;
+        paint();
+      }
+
+      // Every pause condition routes through here, so no one of them can leave
+      // the timer running while another believes it is stopped.
+      function retime() {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (reduceMotion || hovered || focused || !onScreen) return;
+        timer = setInterval(() => go(index + 1), INTERVAL);
+      }
+
+      function step(delta) { go(index + delta); retime(); }   // manual input restarts the dwell
+
+      root.querySelector('#hl-prev').addEventListener('click', () => step(-1));
+      root.querySelector('#hl-next').addEventListener('click', () => step(1));
+      dots.forEach(dot => dot.addEventListener('click', () => {
+        go(Number(dot.dataset.hlGo));
+        retime();
+      }));
+
+      root.addEventListener('mouseenter', () => { hovered = true;  retime(); });
+      root.addEventListener('mouseleave', () => { hovered = false; retime(); });
+      root.addEventListener('focusin',    () => { focused = true;  retime(); });
+      root.addEventListener('focusout',   () => { focused = false; retime(); });
+
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => { onScreen = e.isIntersecting; });
+        retime();
+      }, { threshold: 0 }).observe(root);
+
+      paint();
+      retime();
+    })();
     renderIcons();
 
     /* ---------- Year ---------- */
@@ -955,7 +1115,11 @@
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     /* ---------- Active nav highlight + back-to-top ---------- */
-    const sections = ['home','about','events','tutoring','join','faq','resources'];
+    // Only sections the nav actually links to belong here: the observer sets the
+    // active link by matching an href, so registering an unlinked section would
+    // just blank the nav while that section is centered. `resources` went with
+    // the section it tracked.
+    const sections = ['home','about','events','highlights','tutoring','join','faq'];
     const navLinks = document.querySelectorAll('#navbar .nav-link');
     const toTop = document.getElementById('to-top');
     // Detect whichever section crosses a thin band in the middle of the viewport.
